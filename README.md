@@ -43,13 +43,13 @@ The system consists of the following components:
 
 2. **Start the services**
    ```bash
-   docker-compose up -d
+   docker compose up -d
    ```
 
 3. **Verify deployment**
    ```bash
    # Check if all services are running
-   docker-compose ps
+   docker compose ps
    
    # Test the health check endpoint
    curl http://localhost:8000/healthcheck
@@ -123,7 +123,7 @@ curl -X POST "http://localhost:8000/predict/sensor_001?version=v1" \
 ```json
 {
   "anomaly": true,
-  "model_version": "v1.0.0"
+  "model_version": "v1"
 }
 ```
 
@@ -161,7 +161,7 @@ Generate plots showing training data and anomaly detection boundaries:
 
 **Sample Request**:
 ```bash
-curl "http://localhost:8000/plot?series_id=sensor_001&version=v1.0.0"
+curl "http://localhost:8000/plot?series_id=sensor_001&version=v1"
 ```
 
 This endpoint returns a visualization of:
@@ -209,3 +209,12 @@ This project is licensed under the MIT License.
 ## Support
 
 For issues and questions, please check the logs and ensure all services are running correctly. The API documentation is available at http://localhost:8000/docs for interactive testing.
+
+---
+
+> **About this version:** the original project was written without AI. On December 24, 2026, the repository was revitalized with the help of AI (Claude). [See the original version](https://github.com/ciriatico/ML-Anomaly-API-Detection/tree/v1.0.0).
+>
+> What the AI did:
+> - Fixed model training, which had started to fail with newer MLflow releases.
+> - Pinned every version, so future releases do not break the project again.
+> - Exposed the services only on localhost, and removed an unused `main.py`.
