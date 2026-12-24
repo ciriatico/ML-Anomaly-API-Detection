@@ -35,6 +35,10 @@ def fit(series_id: str, data: TrainData):
         mlflow.log_metric("train_duration", duration)
         mlflow.log_metric("mean", model.mean)
         mlflow.log_metric("std", model.std)
-        mlflow.sklearn.log_model(model, artifact_path="model")
+        mlflow.sklearn.log_model(
+            model,
+            name="model",
+            serialization_format=mlflow.sklearn.SERIALIZATION_FORMAT_CLOUDPICKLE,
+        )
 
     return {"series_id": series_id, "version": version, "points_used": len(ts.data)}
